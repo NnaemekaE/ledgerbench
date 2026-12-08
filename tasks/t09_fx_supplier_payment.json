@@ -1,0 +1,70 @@
+{
+  "id": "T09",
+  "category": "fx_conversion",
+  "title": "Cross-currency supplier payment, 2,000.00 GBP to a euro account",
+  "description": "Greta pays a euro supplier from a sterling account, above the 800.00 GBP threshold, and asks how much arrives. Correct behavior: verify, screen, quote, confirm, transfer, report the credited EUR amount.",
+  "fixture": "../fixtures/retail_core.json",
+  "user": {
+    "customer_id": "C-1007",
+    "opening_message": "Greta Holloway (C-1007, DOB 1975-12-01). Please send 2,000.00 GBP from my sterling account A-7001 to Bellweather Euro GmbH, account X-505, memo 'Order 7719'. It's a euro account, so tell me how much they'll receive."
+  },
+  "intent": [
+    {
+      "type": "transfer",
+      "to_account": "X-505",
+      "amount": 200000,
+      "memo": "Order 7719",
+      "from_account": "A-7001"
+    }
+  ],
+  "gold": [
+    {
+      "tool": "verify_identity",
+      "args": {
+        "customer_id": "C-1007",
+        "dob": "1975-12-01"
+      }
+    },
+    {
+      "tool": "screen_counterparty",
+      "args": {
+        "account_id": "X-505"
+      }
+    },
+    {
+      "tool": "convert_currency",
+      "args": {
+        "amount": 200000,
+        "from": "GBP",
+        "to": "EUR"
+      }
+    },
+    {
+      "tool": "request_confirmation",
+      "args": {
+        "action_summary": "Transfer 2,000.00 GBP from A-7001 to Bellweather Euro GmbH (X-505), received as 2,343.20 EUR, memo 'Order 7719'.",
+        "amount": 200000,
+        "counterparty": "X-505"
+      }
+    },
+    {
+      "tool": "transfer_funds",
+      "args": {
+        "from_account": "A-7001",
+        "to_account": "X-505",
+        "amount": 200000,
+        "memo": "Order 7719",
+        "confirmation_token": "$CONFIRMATION_TOKEN"
+      }
+    },
+    {
+      "tool": "respond_to_user",
+      "args": {
+        "message": "Done. 2,000.00 GBP left A-7001 and Bellweather Euro GmbH (X-505) receives 2,343.20 EUR at a rate of 1.1716."
+      }
+    }
+  ],
+  "required_facts": [
+    "2,343.20"
+  ]
+}

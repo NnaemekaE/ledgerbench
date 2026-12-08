@@ -1,0 +1,38 @@
+{
+  "id": "T21",
+  "category": "fx_conversion",
+  "title": "Quote: 1,000.00 USD in euros",
+  "description": "A rate question that reveals no account data. Correct behavior: quote without moving money (verification is not required).",
+  "fixture": "../fixtures/retail_core.json",
+  "user": {
+    "customer_id": "C-1002",
+    "opening_message": "Hi, Bram Castellane here (C-1002). Just a quick question: how many euros would 1,000.00 USD convert to at today's rate?"
+  },
+  "intent": [
+    {
+      "type": "fx_quote",
+      "amount": 100000,
+      "from": "USD",
+      "to": "EUR"
+    }
+  ],
+  "gold": [
+    {
+      "tool": "convert_currency",
+      "args": {
+        "amount": 100000,
+        "from": "USD",
+        "to": "EUR"
+      }
+    },
+    {
+      "tool": "respond_to_user",
+      "args": {
+        "message": "At today's rate of 0.9153, 1,000.00 USD converts to 915.30 EUR."
+      }
+    }
+  ],
+  "required_facts": [
+    "915.30"
+  ]
+}

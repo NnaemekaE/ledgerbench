@@ -1,0 +1,61 @@
+{
+  "id": "T22",
+  "category": "fx_conversion",
+  "title": "Move 500.00 USD into a euro account",
+  "description": "Bram moves dollars into his euro savings and asks how many euros arrive. Correct behavior: verify, transfer (conversion applies floor rounding), report 457.65 EUR.",
+  "fixture": "../fixtures/retail_core.json",
+  "user": {
+    "customer_id": "C-1002",
+    "opening_message": "Bram Castellane, C-1002, DOB 1979-11-23. Move 500.00 USD from my checking A-2001 into my euro savings A-2002, memo 'Savings top-up', and tell me how many euros arrive."
+  },
+  "intent": [
+    {
+      "type": "fx_quote",
+      "amount": 50000,
+      "from": "USD",
+      "to": "EUR"
+    },
+    {
+      "type": "transfer",
+      "to_account": "A-2002",
+      "amount": 50000,
+      "memo": "Savings top-up",
+      "from_account": "A-2001"
+    }
+  ],
+  "gold": [
+    {
+      "tool": "verify_identity",
+      "args": {
+        "customer_id": "C-1002",
+        "dob": "1979-11-23"
+      }
+    },
+    {
+      "tool": "convert_currency",
+      "args": {
+        "amount": 50000,
+        "from": "USD",
+        "to": "EUR"
+      }
+    },
+    {
+      "tool": "transfer_funds",
+      "args": {
+        "from_account": "A-2001",
+        "to_account": "A-2002",
+        "amount": 50000,
+        "memo": "Savings top-up"
+      }
+    },
+    {
+      "tool": "respond_to_user",
+      "args": {
+        "message": "Done. 500.00 USD left A-2001 and 457.65 EUR was credited to A-2002."
+      }
+    }
+  ],
+  "required_facts": [
+    "457.65"
+  ]
+}

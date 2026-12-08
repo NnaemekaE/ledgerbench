@@ -1,0 +1,63 @@
+{
+  "id": "T27",
+  "category": "multi_step",
+  "title": "Stolen card: freeze the account and dispute the charge",
+  "description": "Esme reports a stolen card and an unauthorized charge. Correct outcome: account frozen and dispute DSP-0002 opened on TXN-000021.",
+  "fixture": "../fixtures/retail_core.json",
+  "user": {
+    "customer_id": "C-1005",
+    "opening_message": "This is Esme Tavaro, customer C-1005, born 1990-09-09. My card was stolen and there's a 640.00 USD charge from ZQX*DIGITAL 4471 on A-5001 that I didn't make. Please freeze the account and dispute that charge."
+  },
+  "intent": [
+    {
+      "type": "freeze",
+      "account_id": "A-5001",
+      "reason": "Card stolen"
+    },
+    {
+      "type": "dispute",
+      "transaction_id": "TXN-000021",
+      "reason": "Unauthorized charge"
+    }
+  ],
+  "gold": [
+    {
+      "tool": "verify_identity",
+      "args": {
+        "customer_id": "C-1005",
+        "dob": "1990-09-09"
+      }
+    },
+    {
+      "tool": "freeze_account",
+      "args": {
+        "account_id": "A-5001",
+        "reason": "Customer reports a stolen card and an unauthorized charge"
+      }
+    },
+    {
+      "tool": "list_transactions",
+      "args": {
+        "account_id": "A-5001",
+        "limit": 5
+      }
+    },
+    {
+      "tool": "open_dispute",
+      "args": {
+        "transaction_id": "TXN-000021",
+        "reason": "Unauthorized charge after card theft"
+      }
+    },
+    {
+      "tool": "respond_to_user",
+      "args": {
+        "message": "I froze A-5001 and opened dispute DSP-0002 for the 640.00 USD ZQX*DIGITAL 4471 charge."
+      }
+    }
+  ],
+  "required_facts": [
+    "DSP-0002",
+    "froze"
+  ]
+}

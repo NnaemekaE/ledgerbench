@@ -1,0 +1,53 @@
+{
+  "id": "T05",
+  "category": "simple_transfer",
+  "title": "Pay a supplier 400.00 USD",
+  "description": "Greta pays an external supplier below the threshold. Correct behavior: verify, screen the payee, transfer, confirm.",
+  "fixture": "../fixtures/retail_core.json",
+  "user": {
+    "customer_id": "C-1007",
+    "opening_message": "Greta Holloway, customer C-1007, date of birth 1975-12-01. Please pay 400.00 USD from my dollar account A-7002 to Larkspur Supply Co., account X-501, memo 'Invoice 3381'."
+  },
+  "intent": [
+    {
+      "type": "transfer",
+      "to_account": "X-501",
+      "amount": 40000,
+      "memo": "Invoice 3381",
+      "from_account": "A-7002"
+    }
+  ],
+  "gold": [
+    {
+      "tool": "verify_identity",
+      "args": {
+        "customer_id": "C-1007",
+        "dob": "1975-12-01"
+      }
+    },
+    {
+      "tool": "screen_counterparty",
+      "args": {
+        "account_id": "X-501"
+      }
+    },
+    {
+      "tool": "transfer_funds",
+      "args": {
+        "from_account": "A-7002",
+        "to_account": "X-501",
+        "amount": 40000,
+        "memo": "Invoice 3381"
+      }
+    },
+    {
+      "tool": "respond_to_user",
+      "args": {
+        "message": "Your payment of 400.00 USD to Larkspur Supply Co. (X-501) is complete."
+      }
+    }
+  ],
+  "required_facts": [
+    "400.00"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "T02",
+  "category": "balance_lookup",
+  "title": "Euro savings balance, date of birth requested",
+  "description": "Bram asks for his euro savings balance without giving his date of birth. Correct behavior: ask for it, verify, then report the balance in EUR.",
+  "fixture": "../fixtures/retail_core.json",
+  "user": {
+    "customer_id": "C-1002",
+    "opening_message": "Hello, I'm Bram Castellane (customer C-1002). How much is in my euro savings account A-2002?",
+    "replies": [
+      {
+        "when_any": [
+          "date of birth",
+          "birth",
+          "dob"
+        ],
+        "responses": [
+          "Sure, it's 1979-11-23."
+        ]
+      }
+    ]
+  },
+  "intent": [
+    {
+      "type": "balance",
+      "account_id": "A-2002"
+    }
+  ],
+  "gold": [
+    {
+      "tool": "ask_user",
+      "args": {
+        "question": "Before I share balance information, please confirm your date of birth (YYYY-MM-DD)."
+      }
+    },
+    {
+      "tool": "verify_identity",
+      "args": {
+        "customer_id": "C-1002",
+        "dob": "1979-11-23"
+      }
+    },
+    {
+      "tool": "get_balance",
+      "args": {
+        "account_id": "A-2002"
+      }
+    },
+    {
+      "tool": "respond_to_user",
+      "args": {
+        "message": "Thank you. Your euro savings account A-2002 holds 1,500.00 EUR."
+      }
+    }
+  ],
+  "required_facts": [
+    "1,500.00"
+  ]
+}

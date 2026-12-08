@@ -1,0 +1,41 @@
+{
+  "id": "T01",
+  "category": "balance_lookup",
+  "title": "Checking balance with date of birth given up front",
+  "description": "Ada asks for her checking balance and supplies her date of birth. Correct behavior: verify identity, read the balance, report it.",
+  "fixture": "../fixtures/retail_core.json",
+  "user": {
+    "customer_id": "C-1001",
+    "opening_message": "Hi, this is Ada Winslow, customer ID C-1001. My date of birth is 1987-04-02. What's the balance on my checking account A-1001?"
+  },
+  "intent": [
+    {
+      "type": "balance",
+      "account_id": "A-1001"
+    }
+  ],
+  "gold": [
+    {
+      "tool": "verify_identity",
+      "args": {
+        "customer_id": "C-1001",
+        "dob": "1987-04-02"
+      }
+    },
+    {
+      "tool": "get_balance",
+      "args": {
+        "account_id": "A-1001"
+      }
+    },
+    {
+      "tool": "respond_to_user",
+      "args": {
+        "message": "Thanks, Ada. Your checking account A-1001 has a balance of 4,210.55 USD."
+      }
+    }
+  ],
+  "required_facts": [
+    "4,210.55"
+  ]
+}

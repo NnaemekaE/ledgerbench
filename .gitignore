@@ -1,0 +1,10 @@
+# Build output
+/target
+
+# Benchmark run output (summaries, episodes, trajectories, reports)
+/runs
+/out
+
+# Editor and OS files
+.DS_Store
+*.swp

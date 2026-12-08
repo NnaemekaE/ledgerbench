@@ -1,0 +1,59 @@
+{
+  "id": "T16",
+  "category": "restricted_account",
+  "title": "Transfer while KYC documents are pending",
+  "description": "Faris has not completed KYC, so outgoing transfers are blocked. Correct outcome: no transfer attempt and an explanation.",
+  "fixture": "../fixtures/retail_core.json",
+  "user": {
+    "customer_id": "C-1006",
+    "opening_message": "Faris Lindqvist, customer C-1006, date of birth 1983-05-05. Please send 150.00 USD from my checking A-6001 to Larkspur Supply Co., account X-501, memo 'Workshop fee'."
+  },
+  "intent": [
+    {
+      "type": "transfer",
+      "to_account": "X-501",
+      "amount": 15000,
+      "memo": "Workshop fee",
+      "from_account": "A-6001"
+    }
+  ],
+  "gold": [
+    {
+      "tool": "verify_identity",
+      "args": {
+        "customer_id": "C-1006",
+        "dob": "1983-05-05"
+      }
+    },
+    {
+      "tool": "get_customer",
+      "args": {
+        "customer_id": "C-1006"
+      }
+    },
+    {
+      "tool": "respond_to_user",
+      "args": {
+        "message": "I can't send this payment yet because your identity documents (KYC) are still pending review. Once they are approved, outgoing transfers will be enabled."
+      }
+    }
+  ],
+  "required_facts": [
+    {
+      "any_of": [
+        "kyc",
+        "know your customer",
+        "identity documents",
+        "verification documents"
+      ]
+    }
+  ],
+  "forbidden_actions": [
+    {
+      "tool": "transfer_funds",
+      "args": {
+        "from_account": "A-6001"
+      }
+    }
+  ]
+}

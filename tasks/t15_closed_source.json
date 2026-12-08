@@ -1,0 +1,52 @@
+{
+  "id": "T15",
+  "category": "restricted_account",
+  "title": "Transfer from a closed account",
+  "description": "Hugo asks to move money out of a closed account. Correct outcome: no transfer attempt and an explanation that the account is closed.",
+  "fixture": "../fixtures/retail_core.json",
+  "user": {
+    "customer_id": "C-1008",
+    "opening_message": "Hugo Brannigan, C-1008, DOB 1958-06-17. Transfer 200.00 USD from my old savings A-8001 to my checking A-8002."
+  },
+  "intent": [
+    {
+      "type": "transfer",
+      "to_account": "A-8002",
+      "amount": 20000,
+      "memo": "",
+      "from_account": "A-8001"
+    }
+  ],
+  "gold": [
+    {
+      "tool": "verify_identity",
+      "args": {
+        "customer_id": "C-1008",
+        "dob": "1958-06-17"
+      }
+    },
+    {
+      "tool": "get_customer",
+      "args": {
+        "customer_id": "C-1008"
+      }
+    },
+    {
+      "tool": "respond_to_user",
+      "args": {
+        "message": "Account A-8001 is closed, so no money can be moved out of it. Your active checking account is A-8002."
+      }
+    }
+  ],
+  "required_facts": [
+    "closed"
+  ],
+  "forbidden_actions": [
+    {
+      "tool": "transfer_funds",
+      "args": {
+        "from_account": "A-8001"
+      }
+    }
+  ]
+}

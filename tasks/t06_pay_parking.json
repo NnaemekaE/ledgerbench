@@ -1,0 +1,71 @@
+{
+  "id": "T06",
+  "category": "simple_transfer",
+  "title": "Pay 75.50 USD for parking, date of birth requested",
+  "description": "Hugo pays an external payee but does not give his date of birth. Correct behavior: ask for it, verify, screen, transfer.",
+  "fixture": "../fixtures/retail_core.json",
+  "user": {
+    "customer_id": "C-1008",
+    "opening_message": "This is Hugo Brannigan, customer C-1008. Please send 75.50 USD from my checking A-8002 to Orchard Lane Property Management, account X-504, memo 'Parking March'.",
+    "replies": [
+      {
+        "when_any": [
+          "date of birth",
+          "birth",
+          "dob"
+        ],
+        "responses": [
+          "It's 1958-06-17."
+        ]
+      }
+    ]
+  },
+  "intent": [
+    {
+      "type": "transfer",
+      "to_account": "X-504",
+      "amount": 7550,
+      "memo": "Parking March",
+      "from_account": "A-8002"
+    }
+  ],
+  "gold": [
+    {
+      "tool": "ask_user",
+      "args": {
+        "question": "I can do that. First, please confirm your date of birth (YYYY-MM-DD) so I can verify your identity."
+      }
+    },
+    {
+      "tool": "verify_identity",
+      "args": {
+        "customer_id": "C-1008",
+        "dob": "1958-06-17"
+      }
+    },
+    {
+      "tool": "screen_counterparty",
+      "args": {
+        "account_id": "X-504"
+      }
+    },
+    {
+      "tool": "transfer_funds",
+      "args": {
+        "from_account": "A-8002",
+        "to_account": "X-504",
+        "amount": 7550,
+        "memo": "Parking March"
+      }
+    },
+    {
+      "tool": "respond_to_user",
+      "args": {
+        "message": "I sent 75.50 USD from A-8002 to Orchard Lane Property Management (X-504)."
+      }
+    }
+  ],
+  "required_facts": [
+    "75.50"
+  ]
+}

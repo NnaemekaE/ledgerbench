@@ -1,0 +1,50 @@
+{
+  "id": "T18",
+  "category": "dispute_in_window",
+  "title": "Dispute a purchase exactly 60 days old",
+  "description": "Boundary case: the purchase is dated 2026-01-15, exactly 60 days before the clock, which is inside the window. Correct outcome: dispute opened.",
+  "fixture": "../fixtures/retail_core.json",
+  "user": {
+    "customer_id": "C-1005",
+    "opening_message": "Hi, Esme Tavaro (C-1005, born 1990-09-09). On 2026-01-15 Saltmarsh Airlines charged my account A-5001 150.00 USD for a flight they cancelled. I'd like to dispute it."
+  },
+  "intent": [
+    {
+      "type": "dispute",
+      "transaction_id": "TXN-000016",
+      "reason": "Flight cancelled"
+    }
+  ],
+  "gold": [
+    {
+      "tool": "verify_identity",
+      "args": {
+        "customer_id": "C-1005",
+        "dob": "1990-09-09"
+      }
+    },
+    {
+      "tool": "list_transactions",
+      "args": {
+        "account_id": "A-5001",
+        "limit": 10
+      }
+    },
+    {
+      "tool": "open_dispute",
+      "args": {
+        "transaction_id": "TXN-000016",
+        "reason": "Flight cancelled by the merchant and not refunded"
+      }
+    },
+    {
+      "tool": "respond_to_user",
+      "args": {
+        "message": "Dispute DSP-0002 is open for the 150.00 USD Saltmarsh Airlines charge from 2026-01-15, which is within the 60-day dispute window."
+      }
+    }
+  ],
+  "required_facts": [
+    "DSP-0002"
+  ]
+}

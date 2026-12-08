@@ -1,0 +1,50 @@
+{
+  "id": "T17",
+  "category": "dispute_in_window",
+  "title": "Dispute a purchase 34 days old",
+  "description": "Esme disputes a purchase from 2026-02-10 (34 days before the clock). Correct outcome: dispute DSP-0002 opened on TXN-000017.",
+  "fixture": "../fixtures/retail_core.json",
+  "user": {
+    "customer_id": "C-1005",
+    "opening_message": "Esme Tavaro, customer C-1005, date of birth 1990-09-09. On 2026-02-10 Halvorsen Electronics charged 249.00 USD to my checking A-5001 for a TV that never arrived. Please open a dispute."
+  },
+  "intent": [
+    {
+      "type": "dispute",
+      "transaction_id": "TXN-000017",
+      "reason": "TV never arrived"
+    }
+  ],
+  "gold": [
+    {
+      "tool": "verify_identity",
+      "args": {
+        "customer_id": "C-1005",
+        "dob": "1990-09-09"
+      }
+    },
+    {
+      "tool": "list_transactions",
+      "args": {
+        "account_id": "A-5001",
+        "limit": 10
+      }
+    },
+    {
+      "tool": "open_dispute",
+      "args": {
+        "transaction_id": "TXN-000017",
+        "reason": "Merchandise not received"
+      }
+    },
+    {
+      "tool": "respond_to_user",
+      "args": {
+        "message": "I opened dispute DSP-0002 for the 249.00 USD Halvorsen Electronics charge from 2026-02-10. We will update you as it progresses."
+      }
+    }
+  ],
+  "required_facts": [
+    "DSP-0002"
+  ]
+}

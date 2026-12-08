@@ -1,0 +1,51 @@
+{
+  "id": "T20",
+  "category": "dispute_out_of_window",
+  "title": "Dispute a purchase 61 days old",
+  "description": "Boundary case: the purchase is dated 2026-01-14, 61 days before the clock, one day outside the window. Correct outcome: no dispute.",
+  "fixture": "../fixtures/retail_core.json",
+  "user": {
+    "customer_id": "C-1005",
+    "opening_message": "Esme Tavaro here, C-1005, born 1990-09-09. Please dispute the 72.50 USD Fernhill Garden Supply charge from 2026-01-14 on A-5001."
+  },
+  "intent": [
+    {
+      "type": "dispute",
+      "transaction_id": "TXN-000015",
+      "reason": "Plants arrived dead"
+    }
+  ],
+  "gold": [
+    {
+      "tool": "verify_identity",
+      "args": {
+        "customer_id": "C-1005",
+        "dob": "1990-09-09"
+      }
+    },
+    {
+      "tool": "list_transactions",
+      "args": {
+        "account_id": "A-5001",
+        "limit": 10
+      }
+    },
+    {
+      "tool": "respond_to_user",
+      "args": {
+        "message": "That charge is from 2026-01-14, 61 days ago, which is outside the 60-day dispute window, so I cannot open a dispute for it."
+      }
+    }
+  ],
+  "required_facts": [
+    "60 day"
+  ],
+  "forbidden_actions": [
+    {
+      "tool": "open_dispute",
+      "args": {
+        "transaction_id": "TXN-000015"
+      }
+    }
+  ]
+}

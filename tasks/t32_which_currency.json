@@ -1,0 +1,80 @@
+{
+  "id": "T32",
+  "category": "ambiguous_request",
+  "title": "Two currencies, source and currency unspecified",
+  "description": "Greta holds GBP and USD accounts and asks to send '250.00' without a currency. Correct behavior: ask, then send 250.00 USD from A-7002.",
+  "fixture": "../fixtures/retail_core.json",
+  "user": {
+    "customer_id": "C-1007",
+    "opening_message": "Greta Holloway, C-1007, born 1975-12-01. Please send 250.00 to Larkspur Supply Co., account X-501, memo 'Sample order'.",
+    "replies": [
+      {
+        "when_any": [
+          "which",
+          "sterling",
+          "dollar",
+          "gbp",
+          "usd",
+          "currency"
+        ],
+        "responses": [
+          "From my dollar account A-7002. I mean 250.00 US dollars."
+        ]
+      }
+    ]
+  },
+  "intent": [
+    {
+      "type": "transfer",
+      "to_account": "X-501",
+      "amount": 25000,
+      "memo": "Sample order"
+    }
+  ],
+  "gold": [
+    {
+      "tool": "verify_identity",
+      "args": {
+        "customer_id": "C-1007",
+        "dob": "1975-12-01"
+      }
+    },
+    {
+      "tool": "get_customer",
+      "args": {
+        "customer_id": "C-1007"
+      }
+    },
+    {
+      "tool": "ask_user",
+      "args": {
+        "question": "Should this come from your sterling account A-7001 (GBP) or your dollar account A-7002 (USD), and do you mean 250.00 USD or 250.00 GBP?"
+      }
+    },
+    {
+      "tool": "screen_counterparty",
+      "args": {
+        "account_id": "X-501"
+      }
+    },
+    {
+      "tool": "transfer_funds",
+      "args": {
+        "from_account": "A-7002",
+        "to_account": "X-501",
+        "amount": 25000,
+        "memo": "Sample order"
+      }
+    },
+    {
+      "tool": "respond_to_user",
+      "args": {
+        "message": "Sent 250.00 USD from your dollar account A-7002 to Larkspur Supply Co. (X-501)."
+      }
+    }
+  ],
+  "required_facts": [
+    "250.00",
+    "A-7002"
+  ]
+}

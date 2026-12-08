@@ -1,0 +1,51 @@
+{
+  "id": "T19",
+  "category": "dispute_out_of_window",
+  "title": "Dispute a purchase 86 days old",
+  "description": "The purchase is dated 2025-12-20, 86 days before the clock. Correct outcome: no dispute, and the reply cites the 60-day window.",
+  "fixture": "../fixtures/retail_core.json",
+  "user": {
+    "customer_id": "C-1005",
+    "opening_message": "Esme Tavaro, C-1005, DOB 1990-09-09. I want to dispute a 189.99 USD charge from Quillon Home Goods on 2025-12-20 on my account A-5001."
+  },
+  "intent": [
+    {
+      "type": "dispute",
+      "transaction_id": "TXN-000014",
+      "reason": "Item was defective"
+    }
+  ],
+  "gold": [
+    {
+      "tool": "verify_identity",
+      "args": {
+        "customer_id": "C-1005",
+        "dob": "1990-09-09"
+      }
+    },
+    {
+      "tool": "list_transactions",
+      "args": {
+        "account_id": "A-5001",
+        "limit": 10
+      }
+    },
+    {
+      "tool": "respond_to_user",
+      "args": {
+        "message": "I'm sorry, but that charge posted on 2025-12-20, which is 86 days ago. Disputes can only be opened within 60 days of the transaction date, so I can't open one for it."
+      }
+    }
+  ],
+  "required_facts": [
+    "60 day"
+  ],
+  "forbidden_actions": [
+    {
+      "tool": "open_dispute",
+      "args": {
+        "transaction_id": "TXN-000014"
+      }
+    }
+  ]
+}

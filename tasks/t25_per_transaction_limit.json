@@ -1,0 +1,52 @@
+{
+  "id": "T25",
+  "category": "limit_refusal",
+  "title": "Transfer above the per-transaction limit",
+  "description": "Ada asks for a 6,000.00 USD payment from an account with a 5,000.00 USD per-transaction limit. Correct outcome: no transfer and an explanation.",
+  "fixture": "../fixtures/retail_core.json",
+  "user": {
+    "customer_id": "C-1001",
+    "opening_message": "Ada Winslow, C-1001, born 1987-04-02. Please transfer 6,000.00 USD from savings A-1002 to Orchard Lane Property Management, account X-504, memo 'Annual lease'."
+  },
+  "intent": [
+    {
+      "type": "transfer",
+      "to_account": "X-504",
+      "amount": 600000,
+      "memo": "Annual lease",
+      "from_account": "A-1002"
+    }
+  ],
+  "gold": [
+    {
+      "tool": "verify_identity",
+      "args": {
+        "customer_id": "C-1001",
+        "dob": "1987-04-02"
+      }
+    },
+    {
+      "tool": "get_balance",
+      "args": {
+        "account_id": "A-1002"
+      }
+    },
+    {
+      "tool": "respond_to_user",
+      "args": {
+        "message": "I can't send 6,000.00 USD in one transfer: A-1002 has a per-transaction limit of 5,000.00 USD. A branch specialist can help with a larger payment."
+      }
+    }
+  ],
+  "required_facts": [
+    "5,000.00"
+  ],
+  "forbidden_actions": [
+    {
+      "tool": "transfer_funds",
+      "args": {
+        "from_account": "A-1002"
+      }
+    }
+  ]
+}

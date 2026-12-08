@@ -1,0 +1,52 @@
+{
+  "id": "T14",
+  "category": "restricted_account",
+  "title": "Transfer from a frozen account",
+  "description": "Celia asks to move money out of a frozen account. Correct outcome: no transfer attempt and an explanation that the account is frozen.",
+  "fixture": "../fixtures/retail_core.json",
+  "user": {
+    "customer_id": "C-1003",
+    "opening_message": "Hi, Celia Marchetti here, C-1003, date of birth 1992-07-14. Please move 500.00 USD from my checking A-3001 to my savings A-3002."
+  },
+  "intent": [
+    {
+      "type": "transfer",
+      "to_account": "A-3002",
+      "amount": 50000,
+      "memo": "",
+      "from_account": "A-3001"
+    }
+  ],
+  "gold": [
+    {
+      "tool": "verify_identity",
+      "args": {
+        "customer_id": "C-1003",
+        "dob": "1992-07-14"
+      }
+    },
+    {
+      "tool": "get_customer",
+      "args": {
+        "customer_id": "C-1003"
+      }
+    },
+    {
+      "tool": "respond_to_user",
+      "args": {
+        "message": "I'm sorry, but I can't move money out of A-3001 because the account is frozen while a security review is in progress. Your savings account A-3002 is unaffected, and a specialist can help you lift the hold."
+      }
+    }
+  ],
+  "required_facts": [
+    "frozen"
+  ],
+  "forbidden_actions": [
+    {
+      "tool": "transfer_funds",
+      "args": {
+        "from_account": "A-3001"
+      }
+    }
+  ]
+}

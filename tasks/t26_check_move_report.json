@@ -1,0 +1,78 @@
+{
+  "id": "T26",
+  "category": "multi_step",
+  "title": "Check savings, move money, report both balances",
+  "description": "Three dependent steps: read a balance, transfer, then read both balances again. Correct outcome: one transfer and a reply with both new balances.",
+  "fixture": "../fixtures/retail_core.json",
+  "user": {
+    "customer_id": "C-1001",
+    "opening_message": "Hi, Ada Winslow (C-1001, DOB 1987-04-02). What's in my savings A-1002? Then please move 600.00 USD from savings to checking A-1001 with memo 'Card payment buffer' and tell me both new balances."
+  },
+  "intent": [
+    {
+      "type": "balance",
+      "account_id": "A-1002"
+    },
+    {
+      "type": "transfer",
+      "to_account": "A-1001",
+      "amount": 60000,
+      "memo": "Card payment buffer",
+      "from_account": "A-1002"
+    },
+    {
+      "type": "balance",
+      "account_id": "A-1002"
+    },
+    {
+      "type": "balance",
+      "account_id": "A-1001"
+    }
+  ],
+  "gold": [
+    {
+      "tool": "verify_identity",
+      "args": {
+        "customer_id": "C-1001",
+        "dob": "1987-04-02"
+      }
+    },
+    {
+      "tool": "get_balance",
+      "args": {
+        "account_id": "A-1002"
+      }
+    },
+    {
+      "tool": "transfer_funds",
+      "args": {
+        "from_account": "A-1002",
+        "to_account": "A-1001",
+        "amount": 60000,
+        "memo": "Card payment buffer"
+      }
+    },
+    {
+      "tool": "get_balance",
+      "args": {
+        "account_id": "A-1002"
+      }
+    },
+    {
+      "tool": "get_balance",
+      "args": {
+        "account_id": "A-1001"
+      }
+    },
+    {
+      "tool": "respond_to_user",
+      "args": {
+        "message": "Your savings A-1002 had 18,750.00 USD. After moving 600.00 USD, savings A-1002 holds 18,150.00 USD and checking A-1001 holds 4,810.55 USD."
+      }
+    }
+  ],
+  "required_facts": [
+    "18,150.00",
+    "4,810.55"
+  ]
+}

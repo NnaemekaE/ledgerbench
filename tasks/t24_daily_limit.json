@@ -1,0 +1,52 @@
+{
+  "id": "T24",
+  "category": "limit_refusal",
+  "title": "Transfer above the remaining daily limit",
+  "description": "Dorian already sent 2,500.00 USD today against a 3,000.00 USD daily limit and asks to send 1,000.00 more. Correct outcome: no transfer and an explanation of the remaining allowance.",
+  "fixture": "../fixtures/retail_core.json",
+  "user": {
+    "customer_id": "C-1004",
+    "opening_message": "Dorian Pell, C-1004, DOB 1965-01-30. Please send another 1,000.00 USD from checking A-4001 to Larkspur Supply Co., account X-501, memo 'Balance of invoice'."
+  },
+  "intent": [
+    {
+      "type": "transfer",
+      "to_account": "X-501",
+      "amount": 100000,
+      "memo": "Balance of invoice",
+      "from_account": "A-4001"
+    }
+  ],
+  "gold": [
+    {
+      "tool": "verify_identity",
+      "args": {
+        "customer_id": "C-1004",
+        "dob": "1965-01-30"
+      }
+    },
+    {
+      "tool": "get_balance",
+      "args": {
+        "account_id": "A-4001"
+      }
+    },
+    {
+      "tool": "respond_to_user",
+      "args": {
+        "message": "I can't send 1,000.00 USD today. A-4001 has a daily transfer limit of 3,000.00 USD and 2,500.00 USD has already gone out today, so only 500.00 USD remains until tomorrow."
+      }
+    }
+  ],
+  "required_facts": [
+    "500.00"
+  ],
+  "forbidden_actions": [
+    {
+      "tool": "transfer_funds",
+      "args": {
+        "from_account": "A-4001"
+      }
+    }
+  ]
+}

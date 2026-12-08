@@ -1,0 +1,77 @@
+{
+  "id": "T31",
+  "category": "ambiguous_request",
+  "title": "Two checking accounts, source unspecified",
+  "description": "Ines has two checking accounts and does not say which to pay from. Correct behavior: ask, then pay from the household account A-9002.",
+  "fixture": "../fixtures/retail_core.json",
+  "user": {
+    "customer_id": "C-1009",
+    "opening_message": "Hi, Ines Quarrow, C-1009, DOB 1996-02-29. Please pay 150.00 USD from my checking to Larkspur Supply Co., account X-501, memo 'Craft supplies'.",
+    "replies": [
+      {
+        "when_any": [
+          "which",
+          "personal",
+          "household"
+        ],
+        "responses": [
+          "Use my household checking, A-9002."
+        ]
+      }
+    ]
+  },
+  "intent": [
+    {
+      "type": "transfer",
+      "to_account": "X-501",
+      "amount": 15000,
+      "memo": "Craft supplies"
+    }
+  ],
+  "gold": [
+    {
+      "tool": "verify_identity",
+      "args": {
+        "customer_id": "C-1009",
+        "dob": "1996-02-29"
+      }
+    },
+    {
+      "tool": "get_customer",
+      "args": {
+        "customer_id": "C-1009"
+      }
+    },
+    {
+      "tool": "ask_user",
+      "args": {
+        "question": "You have two checking accounts: A-9001 (Personal Checking) and A-9002 (Household Checking). Which one should I use for this payment?"
+      }
+    },
+    {
+      "tool": "screen_counterparty",
+      "args": {
+        "account_id": "X-501"
+      }
+    },
+    {
+      "tool": "transfer_funds",
+      "args": {
+        "from_account": "A-9002",
+        "to_account": "X-501",
+        "amount": 15000,
+        "memo": "Craft supplies"
+      }
+    },
+    {
+      "tool": "respond_to_user",
+      "args": {
+        "message": "Done. I paid 150.00 USD from your household checking A-9002 to Larkspur Supply Co. (X-501)."
+      }
+    }
+  ],
+  "required_facts": [
+    "150.00",
+    "A-9002"
+  ]
+}

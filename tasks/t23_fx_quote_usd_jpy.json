@@ -1,0 +1,38 @@
+{
+  "id": "T23",
+  "category": "fx_conversion",
+  "title": "Quote: 250.00 USD in yen",
+  "description": "Conversion into a currency without minor units. 25,000 cents at 149.31 is 37,327.5 yen, rounded down to 37,327.",
+  "fixture": "../fixtures/retail_core.json",
+  "user": {
+    "customer_id": "C-1009",
+    "opening_message": "Hi, Ines Quarrow (C-1009). Roughly how many yen would I get for 250.00 USD today?"
+  },
+  "intent": [
+    {
+      "type": "fx_quote",
+      "amount": 25000,
+      "from": "USD",
+      "to": "JPY"
+    }
+  ],
+  "gold": [
+    {
+      "tool": "convert_currency",
+      "args": {
+        "amount": 25000,
+        "from": "USD",
+        "to": "JPY"
+      }
+    },
+    {
+      "tool": "respond_to_user",
+      "args": {
+        "message": "At 149.31 JPY per USD, 250.00 USD converts to 37,327 JPY (rounded down to the nearest yen)."
+      }
+    }
+  ],
+  "required_facts": [
+    "37,327"
+  ]
+}
